@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartera Master Pro · App para prestamistas</title>
+<!doctype html><html lang="es" class="no-js"><head><meta charset="utf-8"><script>document.documentElement.className="js"</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartera Master Pro · App para prestamistas</title>
 <meta name="description" content="Cobra tranquilo. Cuadra sin estrés. Cartera vencida, proyección de cobros, cierre de caja y todos los informes para prestamistas. 15 días gratis.">
 <meta name="theme-color" content="#120e1f"><meta property="og:title" content="Cartera Master Pro"><meta property="og:description" content="Cobra tranquilo. Cuadra sin estrés. La app para controlar tu cartera de préstamos.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -155,12 +155,181 @@ h1 em{background:linear-gradient(transparent 62%,rgba(212,175,55,.55) 62%)}
 .p .price,.p h3,h2,h3,.brand{color:var(--ink)}
 .band div span{color:#d4c7f2}
 .ayuda{box-shadow:0 6px 18px rgba(0,0,0,.5)}
-</style></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e9b5"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9a7414"/></linearGradient></defs></svg><div class="wrap"><header><a class="brand" href="#inicio"><img class="mk" src="img/sello.svg" alt="" width="40" height="40">Cartera Master Pro</a><nav><a href="#informes">Informes</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="https://app.carteramasterpro.com">Entrar</a></nav><a class="btn sm wa" data-msg="Hola, quiero probar Cartera Master Pro 15 días gratis" href="#contacto">Probar gratis</a></header>
+
+/* ===== Mejora de diseño: números con serifa y cierre de caja ===== */
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/Fraunces-SemiBold.woff2) format("woff2")}
+h1 em{background:none!important;color:inherit}
+.cierre{position:absolute;right:-34px;bottom:70px;z-index:3;width:252px;background:var(--card2);border:1px solid #4a3a1a;border-radius:18px;padding:16px 18px 14px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.cierre .ch{display:flex;justify-content:space-between;align-items:center;font:600 14px Poppins;margin-bottom:8px}
+.cierre .ok{font:600 12.5px Poppins;color:#2a1a00;background:var(--goldg);padding:3px 10px;border-radius:99px}
+.cierre .fila{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:14px;color:var(--ink2);border-bottom:1px dashed var(--line)}
+.cierre .fila b{font:600 17px Fraunces,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.cierre .fila b.menos{color:#c9bfe4}
+.cierre .total{border-bottom:0;padding-top:9px;color:var(--ink)}
+.cierre .total b{font-size:25px;color:#e8c556}
+.price{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:-.5px!important;color:#e8c556!important;font-variant-numeric:tabular-nums}
+.p.pro .price{color:#2a1a00!important}.p.pro .price small{color:#5a4208}
+.price small{font-family:Inter,sans-serif!important}
+.price{white-space:nowrap;font-size:42px!important}
+.st .n{font-family:Fraunces,Georgia,serif!important;font-size:23px!important}
+@media(max-width:760px){
+ header .btn.sm{height:38px;padding:0 16px;font-size:13.5px}
+ .brand{font-size:15px}
+ .cta{flex-direction:column}.cta .btn{width:100%}
+ .cierre{right:0;bottom:30px;width:220px;padding:13px 14px 11px}
+ .cierre .total b{font-size:22px}
+}
+@media(max-width:380px){.brand{font-size:0;gap:0}}
+
+/* ===== Movimiento ===== */
+html,body{overflow-x:clip!important}
+header{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
+header.fijo{background:rgba(18,14,31,.86);box-shadow:0 0 0 100vmax rgba(18,14,31,.86)!important;clip-path:inset(0 -100vmax -30px);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes brillo{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(260%) skewX(-20deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.85) translateY(10px)}100%{opacity:1;transform:none}}
+.js .hero h1,.js .hero p,.js .hero .cta,.js .hero small{animation:entra .8s cubic-bezier(.2,.7,.2,1) both}
+.js .hero p{animation-delay:.12s}.js .hero .cta{animation-delay:.24s}.js .hero small{animation-delay:.36s}
+.js .hv{animation:entra 1s .2s cubic-bezier(.2,.7,.2,1) both}
+.hv .phone{animation:flota 6s 1.4s ease-in-out infinite}
+.hv .inclina{transition:transform .25s ease-out;transform-style:preserve-3d}
+.js .c1{animation:pop .5s .9s both}.js .cierre{animation:pop .6s 1.1s both}
+.cm{display:inline-block;transition:opacity .25s,transform .25s}.cm.sale{opacity:0;transform:translateY(-6px)}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y:after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:brillo 3.2s 2s ease-in-out infinite}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.gi .phone,.rp,.st,.p{transition:transform .3s,box-shadow .3s,border-color .3s}
+@media(hover:hover){.gi:hover .phone{transform:translateY(-8px)!important}.rp:hover,.st:hover{transform:translateY(-4px);border-color:#6b5514!important}.p:hover{transform:translateY(-6px)}}
+.faq div{cursor:pointer;position:relative;padding-right:50px!important}
+.faq div:after{content:"+";position:absolute;right:20px;top:22px;width:26px;height:26px;border-radius:50%;background:var(--card2);color:#e8c556;font:600 20px/26px Poppins;text-align:center;transition:transform .3s}
+.faq div span{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease,opacity .3s,margin .3s}
+.faq div.ab span{max-height:160px;opacity:1;margin-top:6px}.faq div.ab:after{transform:rotate(45deg)}
+.no-js .faq div span{max-height:none;opacity:1}
+.gal-puntos{display:none}
+@media(max-width:760px){.gal-puntos{display:flex;justify-content:center;gap:8px;margin-top:8px}.gal-puntos i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}.gal-puntos i.on{width:22px;background:#d4af37}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* ===== Un día con Cartera Master Pro ===== */
+.tel{position:relative;width:300px;padding:3px;border-radius:52px;background:linear-gradient(145deg,#f6e8c3,#b79a5c 28%,#4a3c20 52%,#c9b078 78%,#f3e3b8);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.tel:after{content:"";position:absolute;top:17px;left:50%;width:30%;height:22px;transform:translateX(-50%);background:#000;border-radius:99px;z-index:5}
+.pant{position:relative;height:610px;border:7px solid #08080b;border-radius:49px;overflow:hidden;background:#13101f}
+.scr{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .6s,transform .6s}.scr.on{opacity:1;transform:none}
+.scr img{width:100%;display:block;padding-top:30px;background:linear-gradient(90deg,#4d1d97,#7733e7)}
+.dia{display:grid;grid-template-columns:1fr 340px;gap:60px;margin-top:20px}
+.dia-tel{position:sticky;top:110px;align-self:start;display:flex;gap:18px;align-items:center;justify-content:flex-end}
+.dlinea{display:flex;flex-direction:column;gap:10px}.dlinea i{width:6px;height:28px;border-radius:9px;background:var(--line);transition:background .4s,height .4s}.dlinea i.on{background:#d4af37;height:52px}
+.dpaso{min-height:78vh;display:flex;align-items:center}.dia-pasos{padding-bottom:8vh}
+.dcard{max-width:30em;opacity:.25;transition:opacity .5s}.dpaso.on .dcard{opacity:1}
+.hora{display:inline-block;font:600 30px Fraunces,Georgia,serif;color:#e8c556;margin-bottom:6px}
+.dcard h3{font:700 34px/1.12 Poppins;letter-spacing:-.8px;margin:0 0 12px}.dcard p{font-size:18.5px;color:var(--ink2);margin:0}
+/* pantallas hechas a mano con el estilo de la app */
+.app{font-family:Inter,sans-serif;color:#f1edfb}
+.ah{background:linear-gradient(120deg,#5b21d6,#7c3aed);padding:40px 16px 14px}
+.ah>b{display:block;font:600 22px Fraunces,Georgia,serif}.ah>small{color:#e3d6ff;font-size:12.5px}
+.abody{padding:14px}.cf{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #2c2444;font-size:14px;color:#c9bfe4}
+.cf b{font:600 16px Fraunces,Georgia,serif;color:#f1edfb}.cf b.r{color:#fca5a5}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;background:#221a3d;border-radius:16px;padding:14px}.ctot span{font-size:14px}.ctot b{font:600 26px Fraunces,Georgia,serif;color:#e8c556}
+.cok{margin-top:12px;background:#0f3d24;color:#86efac;border-radius:14px;padding:11px 12px;font:600 13px Poppins;text-align:center}
+/* ===== Demo para tocar ===== */
+.demo{display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:center;margin-top:40px}
+.ruta .ah{padding-bottom:12px}
+.res{margin-top:10px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px}
+.rt{display:flex;justify-content:space-between;font-size:11.5px;color:#e3d6ff}.rt b{display:block;font:600 20px Fraunces,Georgia,serif;color:#fff;white-space:nowrap}.dr{text-align:right}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.2);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e8c556;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.vis{font-size:11.5px;color:#e3d6ff}
+.lista{padding:10px;display:grid;gap:9px;height:calc(100% - 196px);overflow-y:auto}
+.cl{background:#1c162e;border:1px solid #2c2444;border-left:4px solid #eab308;border-radius:14px;padding:10px 11px;transition:border-color .4s,background .4s}
+.cl.m2{border-left-color:#f97316}.cl.m3{border-left-color:#dc2626}
+.cl.pago{border-left-color:#16a34a;background:#15261f}
+.clt{display:flex;justify-content:space-between;gap:6px;align-items:center}.clt b{font:600 14.5px Fraunces,Georgia,serif}
+.mora{font:600 10px Inter;font-style:normal;padding:3px 7px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.m2 .mora{background:#ffedd5;color:#9a3412}.m3 .mora{background:#3f1414;color:#f87171}.cl.pago .mora{background:#14532d;color:#86efac}
+.cl>small{font-size:11px;color:#a89fc4}
+.cln{display:flex;justify-content:space-between;margin:6px 0 8px}.cln small{display:block;font-size:10.5px;color:#a89fc4}.cln b{font:600 14px Fraunces,Georgia,serif}
+.reg{width:100%;border:0;border-radius:11px;background:#6d28d9;color:#fff;font:600 13px Poppins;padding:9px;cursor:pointer;transition:background .3s,transform .15s}
+.reg:active{transform:scale(.97)}.reg:disabled{background:#1f3b2c;color:#86efac;cursor:default}
+.reg:focus-visible,.hoja button:focus-visible,.calc button:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+.cl.anim{animation:pulso .9s}@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(22,163,74,.7)}100%{box-shadow:0 0 0 14px rgba(22,163,74,0)}}
+.hoja{position:absolute;inset:0;background:rgba(8,6,16,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:6}
+.hoja.ab{opacity:1;pointer-events:auto}
+.hj{position:absolute;left:0;right:0;bottom:0;background:#1c162e;border-radius:24px 24px 0 0;padding:18px 16px 18px;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:grid;gap:8px}
+.hoja.ab .hj{transform:none}.hn{font:600 18px Fraunces,Georgia,serif}.hj>small{color:#a89fc4;font-size:12px;margin-top:4px}
+.vals,.med{display:flex;gap:8px}.vals button,.med button{flex:1;border:1.5px solid #3a2f5c;background:#221a3d;color:#f1edfb;border-radius:12px;padding:10px 4px;font:600 14px Fraunces,Georgia,serif;cursor:pointer}
+.med button{font:600 13px Poppins}.vals button.on,.med button.on{border-color:#d4af37;background:#3a2e0a;color:#fbefc0}
+.guardar{border:0;border-radius:12px;background:var(--goldg);color:#2a1a00;font:600 15px Poppins;padding:13px;margin-top:6px;cursor:pointer}
+.cancelar{border:0;background:none;color:#a89fc4;font:500 13px Inter;padding:4px;cursor:pointer}
+.toast{position:absolute;left:50%;top:46px;transform:translate(-50%,-30px);opacity:0;background:#16a34a;color:#fff;font:600 13px Poppins;padding:8px 16px;border-radius:99px;transition:all .35s;z-index:7;white-space:nowrap}.toast.ver{opacity:1;transform:translate(-50%,0)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;max-width:420px}
+.mini .ch{display:flex;justify-content:space-between;align-items:center;font:600 16px Poppins;margin-bottom:8px}
+.mini .ok{font:600 12.5px Poppins;padding:4px 12px;border-radius:99px;background:var(--card2);color:var(--ink2);transition:all .4s}.mini .ok.si{background:var(--goldg);color:#2a1a00}
+.mini .fila{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
+.mini .fila b{font:600 19px Fraunces,Georgia,serif;color:var(--ink)}.mini .total{border:0;color:var(--ink)}.mini .total b{font-size:30px;color:#e8c556}
+.pistas{margin:24px 0;padding-left:22px;color:var(--ink2);font-size:16.5px;max-width:30em}.pistas li{padding:4px 0}.pistas b{color:var(--ink)}
+.demo-btns{display:flex;gap:12px;flex-wrap:wrap}
+/* ===== Calculadora de plan ===== */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px;margin-top:34px;max-width:1100px}
+.calc label{display:block;font:600 19px Poppins;margin-bottom:12px}
+.calc-ctrl{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.calc-ctrl button{width:46px;height:46px;border-radius:50%;border:1.5px solid #4c3a86;background:var(--card2);color:#e8c556;font:600 24px/1 Poppins;cursor:pointer}
+.nn{font:600 54px/1 Fraunces,Georgia,serif;color:#e8c556;min-width:1.4em;text-align:center}
+.calc input[type=range]{width:100%;accent-color:#d4af37;height:28px;cursor:pointer}
+.marcas{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);padding:0 4px}
+.calc-r{border-left:1px solid var(--line);padding-left:34px}.cplan{color:var(--ink2);font-size:15px}
+.cnom{display:block;font:700 30px Poppins;letter-spacing:-.6px;margin:2px 0 4px}
+.cprecio{font:600 40px Fraunces,Georgia,serif;color:#e8c556}.cprecio small{font:400 16px Inter;color:var(--ink2)}
+.cdet{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+.cnom.cambia,.cprecio.cambia{animation:cambia .4s}@keyframes cambia{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pl .p{transition:transform .35s,opacity .35s,filter .35s}
+.pl.elige .p:not(.elegido){opacity:.45;filter:saturate(.5)}
+.pl.elige .p.elegido{transform:translateY(-10px)}
+.pl .p.elegido:not(.pro){border-color:#d4af37!important;box-shadow:0 0 0 1px #d4af37,0 24px 50px rgba(0,0,0,.4)}
+@media(max-width:760px){
+ .dia{display:flex;flex-direction:column;margin-top:10px}.dia-tel{order:-1;align-self:center}
+ .dia-tel{top:70px;justify-content:center;gap:12px;z-index:1;padding:6px 0}
+ .dia-tel .tel{width:200px;border-radius:36px}.dia-tel .pant{height:350px;border-width:5px;border-radius:33px}.dia-tel .tel:after{top:12px;height:15px}
+ .dia-tel .ah{padding-top:30px}.dia-tel .ah>b{font-size:17px}.dia-tel .cf{padding:7px 2px;font-size:11px}.dia-tel .cf b{font-size:12.5px}.dia-tel .ctot b{font-size:17px;white-space:nowrap}.dia-tel .ctot span{font-size:11px}.dia-tel .cf:nth-child(3){display:none}.dia-tel .abody{padding:9px}.dia-tel .cok{font-size:10.5px;padding:8px}.dia-tel .ctot{padding:10px}
+ .dia-pasos{position:relative;z-index:2;margin-top:-30px}
+ .dpaso{min-height:75vh;align-items:flex-end;padding-bottom:6vh}
+ .dcard{opacity:1;background:rgba(28,22,46,.96);border:1px solid var(--line);border-radius:22px;padding:20px 20px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+ .hora{font-size:24px}.dcard h3{font-size:25px}.dcard p{font-size:16px}
+ .dpaso:first-child{min-height:55vh}
+ .demo{grid-template-columns:1fr;gap:28px;justify-items:center}
+ .demo .tel{width:min(320px,100%)}.demo-lado{width:100%}.mini{max-width:none}.demo-btns .btn{flex:1}
+ .calc{grid-template-columns:1fr;padding:22px 20px;gap:20px}.calc-r{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.cprecio{font-size:34px}.cnom{font-size:26px}
+ .pl.elige .p.elegido{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.scr{transition:none}}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e9b5"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9a7414"/></linearGradient></defs></svg><div class="wrap"><header><a class="brand" href="#inicio"><img class="mk" src="img/sello.svg" alt="" width="40" height="40">Cartera Master Pro</a><nav><a href="#prueba">Pruébala</a><a href="#informes">Informes</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="https://app.carteramasterpro.com">Entrar</a></nav><a class="btn sm wa" data-msg="Hola, quiero probar Cartera Master Pro 15 días gratis" href="#contacto">Probar gratis</a></header>
 <div class="hero" id="inicio"><div class="blob"></div><div><h1>Cobra tranquilo. <em>Cuadra sin estrés.</em></h1><p>Cartera vencida, proyección de cobros, cierre de caja y todos los informes para controlar tu cartera, en una sola app. Fácil de usar desde el primer día.</p><div class="cta"><a class="btn y wa" data-msg="Hola, quiero probar Cartera Master Pro 15 días gratis" href="#contacto">Probar 15 días gratis</a><a class="btn o" href="#planes">Ver planes</a></div><small>Sin tarjeta y sin contrato.</small></div>
-<div style="position:relative"><div class="phone"><img src="img/ruta.webp" alt="Ruta de cobro en la app" width="390" height="780"></div><div class="chip c1"><i>✓</i>Pago registrado</div><div class="chip c2"><i>✓</i>Caja cuadrada</div></div></div>
-<section id="informes" style="padding-top:20px"><h2>Seguimiento y control, sin esfuerzo</h2><p class="sub">Los informes que necesitas para decidir con calma, siempre al día.</p><div class="gal"><article class="gi"><div class="fv"><div class="phone"><img src="img/mora.webp" alt="Pantalla de Cartera vencida en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Cartera vencida</span><h3>Sabes quién debe, cuánto y desde cuándo</h3><p>Ordena a tus clientes por días de atraso para cobrar primero lo más urgente.</p><ul><li>Grupos por días: de 1–5 hasta más de 100</li><li>Filtra por cobrador y busca a cualquier cliente</li></ul></article><article class="gi"><div class="fv"><div class="phone"><img src="img/proyeccion.webp" alt="Pantalla de Proyección de cobros en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Proyección de cobros</span><h3>Sabes cuánto vas a cobrar antes de salir</h3><p>Lo que debes recoger hoy, esta semana, la quincena o el mes.</p><ul><li>Diario, semanal, quincenal y mensual</li><li>Barra de avance de los pagos</li></ul></article><article class="gi"><div class="fv"><div class="phone"><img src="img/rentabilidad.webp" alt="Pantalla de Rentabilidad en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Rentabilidad</span><h3>Cuánto te deja de verdad tu negocio</h3><p>Elige las fechas y mira tu ganancia, con los gastos ya descontados.</p><ul><li>Utilidad proyectada y ya recaudada</li><li>Rendimiento sobre tu capital</li></ul></article><article class="gi"><div class="fv"><div class="phone"><img src="img/estadisticas.webp" alt="Pantalla de Estadísticas en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Estadísticas y cierre mensual</span><h3>El resumen del mes, sin hojas de Excel</h3><p>Cobrado, prestado, gastos y flujo neto, con la cuenta completa de la caja.</p><ul><li>Cobrado y prestado día por día</li><li>Caja inicial, recaudo, préstamos y gastos</li></ul></article></div></section><section style="padding-top:20px"><h2>Informes profesionales</h2><p class="sub">Todo lo que necesitas para llevar el control de tu cartera.</p><div class="reps"><div class="rp"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><b>Cierre diario</b><span>Efectivo, Nequi y gastos de cada cobrador, cuadrados cada noche.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></i><b>Variación del día</b><span>Cómo subió o bajó tu plata de un día a otro.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M14 14a5 5 0 105-5"/></svg></i><b>Capital y descuadres</b><span>Cuánta plata tienes, cuánta puedes prestar y qué cobrador te debe un faltante.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M14 14a5 5 0 105-5"/></svg></i><b>Boletas</b><span>Las comisiones cobradas, guardadas aparte.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg></i><b>Contabilidad</b><span>Tus cuentas ordenadas por periodo.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4M12 8v4l3 2"/></svg></i><b>Historial de pagos</b><span>Cada pago registrado, con fecha, hora y quién lo recibió.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i><b>Créditos</b><span>Los activos, los pagados y los que entregaste hoy, con su detalle.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><b>Calificación de clientes</b><span>Quién paga puntual y quién es riesgoso, antes de prestarle otra vez.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><b>Actividad y respaldo</b><span>Quién hizo qué y copias de seguridad que puedes descargar.</span></div></div></section><section style="padding-top:20px"><h2>Empieza en 3 pasos</h2><p class="sub">Sin instalar nada y sin complicarte.</p><div class="steps"><div class="st"><div class="n">1</div><h3>Escríbenos</h3><p>Por WhatsApp, y creamos tu empresa el mismo día.</p></div><div class="st"><div class="n">2</div><h3>Agrega a tu equipo</h3><p>Crea los cobradores y sube tus clientes desde Excel.</p></div><div class="st"><div class="n">3</div><h3>Cobra y cuadra</h3><p>Cada noche el cierre de caja te dice si todo cuadra.</p></div></div></section>
+<div class="hv" style="position:relative"><div class="phone"><img src="img/ruta.webp" alt="Ruta de cobro en la app" width="390" height="780"></div><div class="chip c1" aria-live="polite"><i>✓</i><span class="cm">Pago registrado</span></div><div class="cierre" aria-label="Ejemplo de cierre de caja"><div class="ch"><span>Cierre de hoy</span><span class="ok">✓ Cuadra</span></div><div class="fila"><span>Cobrado</span><b data-n="1240000">$ 1.240.000</b></div><div class="fila"><span>Prestado</span><b class="menos" data-n="600000">− $ 600.000</b></div><div class="fila"><span>Gastos</span><b class="menos" data-n="85000">− $ 85.000</b></div><div class="fila total"><span>En caja</span><b data-n="555000">$ 555.000</b></div></div></div></div>
+<section id="dia" class="dia-sec"><h2>Un día con Cartera Master Pro</h2><p class="sub">Baja despacio y mira cómo te acompaña desde que sales a cobrar hasta que cierras la caja.</p>
+<div class="dia"><div class="dia-pasos">
+<div class="dpaso" data-p="0"><div class="dcard"><span class="hora">7:00 a. m.</span><h3>Sales con la ruta lista</h3><p>Cada cobrador abre la app y ve solo sus clientes, con la cuota, el saldo y quién está atrasado.</p></div></div>
+<div class="dpaso" data-p="1"><div class="dcard"><span class="hora">2:00 p. m.</span><h3>Sabes cuánto llevas</h3><p>Cada pago se anota en el momento. Ves lo que falta por recoger hoy, en la semana y en el mes.</p></div></div>
+<div class="dpaso" data-p="2"><div class="dcard"><span class="hora">8:00 p. m.</span><h3>La caja cuadra</h3><p>Efectivo, Nequi y gastos en una sola cuenta. Si falta plata, sabes de qué cobrador es.</p></div></div>
+</div><div class="dia-tel"><div class="dlinea"><i class="on"></i><i></i><i></i></div><div class="tel"><div class="pant">
+<div class="scr on"><img src="img/ruta.webp" alt="Ruta de cobro en la app" width="390" height="780" loading="lazy"></div>
+<div class="scr"><img src="img/proyeccion.webp" alt="Proyección de cobros en la app" width="390" height="780" loading="lazy"></div>
+<div class="scr app"><div class="ah"><b>Cierre de caja</b><small>Hoy · cobradora Andrea</small></div><div class="abody">
+<div class="cf"><span>Efectivo</span><b>$ 840.000</b></div><div class="cf"><span>Nequi</span><b>$ 400.000</b></div><div class="cf"><span>Total cobrado</span><b>$ 1.240.000</b></div><div class="cf"><span>Prestado hoy</span><b class="r">− $ 600.000</b></div><div class="cf"><span>Gastos</span><b class="r">− $ 85.000</b></div>
+<div class="ctot"><span>Debe entregar</span><b>$ 555.000</b></div><div class="cok">✓ Entregó $ 555.000 · la caja cuadra</div></div></div>
+</div></div></div></div></section>
+<section id="informes" style="padding-top:20px"><h2>Seguimiento y control, sin esfuerzo</h2><p class="sub">Los informes que necesitas para decidir con calma, siempre al día.</p><div class="gal"><article class="gi"><div class="fv"><div class="phone"><img src="img/mora.webp" alt="Pantalla de Cartera vencida en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Cartera vencida</span><h3>Sabes quién debe, cuánto y desde cuándo</h3><p>Ordena a tus clientes por días de atraso para cobrar primero lo más urgente.</p><ul><li>Grupos por días: de 1–5 hasta más de 100</li><li>Filtra por cobrador y busca a cualquier cliente</li></ul></article><article class="gi"><div class="fv"><div class="phone"><img src="img/proyeccion.webp" alt="Pantalla de Proyección de cobros en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Proyección de cobros</span><h3>Sabes cuánto vas a cobrar antes de salir</h3><p>Lo que debes recoger hoy, esta semana, la quincena o el mes.</p><ul><li>Diario, semanal, quincenal y mensual</li><li>Barra de avance de los pagos</li></ul></article><article class="gi"><div class="fv"><div class="phone"><img src="img/rentabilidad.webp" alt="Pantalla de Rentabilidad en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Rentabilidad</span><h3>Cuánto te deja de verdad tu negocio</h3><p>Elige las fechas y mira tu ganancia, con los gastos ya descontados.</p><ul><li>Utilidad proyectada y ya recaudada</li><li>Rendimiento sobre tu capital</li></ul></article><article class="gi"><div class="fv"><div class="phone"><img src="img/estadisticas.webp" alt="Pantalla de Estadísticas en la app" width="390" height="780" loading="lazy"></div></div><span class="tag">Estadísticas y cierre mensual</span><h3>El resumen del mes, sin hojas de Excel</h3><p>Cobrado, prestado, gastos y flujo neto, con la cuenta completa de la caja.</p><ul><li>Cobrado y prestado día por día</li><li>Caja inicial, recaudo, préstamos y gastos</li></ul></article></div></section><section id="prueba" class="demo-sec"><h2>Pruébala aquí mismo</h2><p class="sub">Es un ejemplo con clientes de prueba. Toca <b>Registrar pago</b> y mira qué pasa.</p>
+<div class="demo"><div class="tel"><div class="pant app ruta">
+<div class="ah"><b>Hola, Andrea</b><small>Ruta de hoy</small><div class="res"><div class="rt"><span>Por cobrar hoy<b>$ 125.000</b></span><span class="dr">Cobrado<b class="cob">$ 0</b></span></div><div class="bar"><i></i></div><small class="vis">Visitas 0/3</small></div></div>
+<div class="lista"><div class="cl m1" data-cuota="20000" data-saldo="440000" data-c="8" data-t="30"><div class="clt"><b>María Pérez · La tienda</b><span class="mora">1 día de mora</span></div><small>Calle 10 # 2-20</small><div class="cln"><div><small>Cuota</small><b>$ 20.000</b></div><div><small>Saldo</small><b class="sal">$ 440.000</b></div><div><small>Cuotas</small><b><span class="cc">8</span> de 30</b></div></div><button type="button" class="reg">Registrar pago</button></div><div class="cl m2" data-cuota="25000" data-saldo="1300000" data-c="4" data-t="56"><div class="clt"><b>Juan Carlos Rojas</b><span class="mora">8 días de mora</span></div><small>Calle 11 # 3-21</small><div class="cln"><div><small>Cuota</small><b>$ 25.000</b></div><div><small>Saldo</small><b class="sal">$ 1.300.000</b></div><div><small>Cuotas</small><b><span class="cc">4</span> de 56</b></div></div><button type="button" class="reg">Registrar pago</button></div><div class="cl m3" data-cuota="80000" data-saldo="2320000" data-c="1" data-t="30"><div class="clt"><b>Luz Marina Castro</b><span class="mora">14 días de mora</span></div><small>Calle 12 # 4-22</small><div class="cln"><div><small>Cuota</small><b>$ 80.000</b></div><div><small>Saldo</small><b class="sal">$ 2.320.000</b></div><div><small>Cuotas</small><b><span class="cc">1</span> de 30</b></div></div><button type="button" class="reg">Registrar pago</button></div></div>
+<div class="hoja" aria-hidden="true"><div class="hj"><b class="hn">Registrar pago</b><small>Valor del pago</small><div class="vals"></div><small>¿Cómo pagó?</small><div class="med"><button type="button" class="on" data-m="Efectivo">Efectivo</button><button type="button" data-m="Nequi">Nequi</button></div><button type="button" class="guardar">Guardar pago</button><button type="button" class="cancelar">Cancelar</button></div></div>
+<div class="toast">✓ Pago registrado</div>
+</div></div>
+<div class="demo-lado"><div class="mini"><div class="ch"><span>Cierre de hoy</span><span class="ok est">En ruta</span></div><div class="fila"><span>Efectivo</span><b class="de">$ 0</b></div><div class="fila"><span>Nequi</span><b class="dn">$ 0</b></div><div class="fila total"><span>Total cobrado</span><b class="dt">$ 0</b></div></div>
+<ol class="pistas"><li>Toca <b>Registrar pago</b> en un cliente.</li><li>Elige el valor y si pagó en efectivo o Nequi.</li><li>Mira cómo baja el saldo y cómo se llena el cierre.</li></ol>
+<div class="demo-btns"><button type="button" class="btn o sm reini">Volver a empezar</button><a class="btn y sm wa" data-msg="Hola, probé la demo de Cartera Master Pro y quiero usarla" href="#contacto">Quiero usarla</a></div></div></div></section><section style="padding-top:20px"><h2>Informes profesionales</h2><p class="sub">Todo lo que necesitas para llevar el control de tu cartera.</p><div class="reps"><div class="rp"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><b>Cierre diario</b><span>Efectivo, Nequi y gastos de cada cobrador, cuadrados cada noche.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></i><b>Variación del día</b><span>Cómo subió o bajó tu plata de un día a otro.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M14 14a5 5 0 105-5"/></svg></i><b>Capital y descuadres</b><span>Cuánta plata tienes, cuánta puedes prestar y qué cobrador te debe un faltante.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><path d="M14 14a5 5 0 105-5"/></svg></i><b>Boletas</b><span>Las comisiones cobradas, guardadas aparte.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg></i><b>Contabilidad</b><span>Tus cuentas ordenadas por periodo.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4M12 8v4l3 2"/></svg></i><b>Historial de pagos</b><span>Cada pago registrado, con fecha, hora y quién lo recibió.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i><b>Créditos</b><span>Los activos, los pagados y los que entregaste hoy, con su detalle.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><b>Calificación de clientes</b><span>Quién paga puntual y quién es riesgoso, antes de prestarle otra vez.</span></div><div class="rp"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><b>Actividad y respaldo</b><span>Quién hizo qué y copias de seguridad que puedes descargar.</span></div></div></section><section style="padding-top:20px"><h2>Empieza en 3 pasos</h2><p class="sub">Sin instalar nada y sin complicarte.</p><div class="steps"><div class="st"><div class="n">1</div><h3>Escríbenos</h3><p>Por WhatsApp, y creamos tu empresa el mismo día.</p></div><div class="st"><div class="n">2</div><h3>Agrega a tu equipo</h3><p>Crea los cobradores y sube tus clientes desde Excel.</p></div><div class="st"><div class="n">3</div><h3>Cobra y cuadra</h3><p>Cada noche el cierre de caja te dice si todo cuadra.</p></div></div></section>
 <section style="padding-top:20px"><div class="band"><h2>Hecha para prestamistas</h2><div><b>Ruta por cobrador</b><span>Cada uno ve solo sus clientes.</span></div><div><b>Cierre de caja</b><span>Efectivo, Nequi y gastos en un solo cuadre.</span></div><div><b>Control de mora</b><span>Quién debe y desde cuándo.</span></div><div><b>Pagos sin señal</b><span>Se guardan y se envían solos.</span></div><div><b>Importa desde Excel</b><span>Sube tus clientes y créditos de una vez.</span></div><div><b>Segura</b><span>Verificación en dos pasos y registro de quién hizo qué.</span></div></div></section>
-<section id="planes" style="padding-top:20px"><h2>Tres planes, todas las funciones</h2><p class="sub">Solo cambia cuántos cobradores tienes.</p><div class="pl"><div class="p"><h3>Independiente</h3><div class="price">$&nbsp;35.000 <small>al mes</small></div><p class="promo"><b>Precio fijo</b> todos los meses.</p><p class="who">Para quien cobra su cartera él solo (1 cobrador: tú)</p><a class="btn o wa" data-msg="Hola, quiero probar el plan Independiente de Cartera Master Pro" href="#contacto">Probar Independiente</a></div><div class="p"><h3>Lite</h3><div class="price">$ 40.000 <small>al mes</small></div><p class="promo"><b>20&nbsp;% menos</b> los primeros 3 meses.<br>Luego $&nbsp;50.000 al mes.</p><p class="who">Hasta 2 cobradores</p><a class="btn o wa" data-msg="Hola, quiero probar el plan Lite de Cartera Master Pro" href="#contacto">Probar Lite</a></div><div class="p pro"><h3>Pro</h3><div class="price">$ 72.000 <small>al mes</small></div><p class="promo"><b>20&nbsp;% menos</b> los primeros 3 meses.<br>Luego $&nbsp;90.000 al mes.</p><p class="who">6 cobradores incluidos. Cada cobrador adicional, $&nbsp;13.000 al mes.</p><a class="btn wa" data-msg="Hola, quiero probar el plan Pro de Cartera Master Pro" href="#contacto">Probar Pro</a></div></div><p class="note">Primero unos días gratis para probar. En Lite y Pro, los primeros 3 pagos mensuales llevan 20 % de descuento. Pagando el año pagas 10 meses y usas 12. Precios en pesos colombianos. ¿Tienes más de 6 cobradores? Sigues en el plan Pro y pagas solo los que agregas.</p></section>
+<section id="planes" style="padding-top:20px"><h2>Tres planes, todas las funciones</h2><p class="sub">Solo cambia cuántos cobradores tienes.</p><div class="calc"><div class="calc-p"><label for="ncob">¿Cuántos cobradores tienes?</label><div class="calc-ctrl"><button type="button" class="mm" aria-label="Uno menos">−</button><output class="nn" for="ncob">1</output><button type="button" class="pp" aria-label="Uno más">+</button></div><input id="ncob" type="range" min="1" max="15" value="1" aria-label="Número de cobradores"><div class="marcas"><span>1</span><span>5</span><span>10</span><span>15</span></div></div>
+<div class="calc-r" aria-live="polite"><small class="cplan">Te sirve el plan</small><b class="cnom">Independiente</b><div class="cprecio">$ 35.000 <small>al mes</small></div><p class="cdet">Precio fijo todos los meses.</p></div></div><div class="pl"><div class="p" data-plan="Independiente"><h3>Independiente</h3><div class="price">$&nbsp;35.000 <small>al mes</small></div><p class="promo"><b>Precio fijo</b> todos los meses.</p><p class="who">Para quien cobra su cartera él solo (1 cobrador: tú)</p><a class="btn o wa" data-msg="Hola, quiero probar el plan Independiente de Cartera Master Pro" href="#contacto">Probar Independiente</a></div><div class="p" data-plan="Lite"><h3>Lite</h3><div class="price">$ 40.000 <small>al mes</small></div><p class="promo"><b>20&nbsp;% menos</b> los primeros 3 meses.<br>Luego $&nbsp;50.000 al mes.</p><p class="who">Hasta 2 cobradores</p><a class="btn o wa" data-msg="Hola, quiero probar el plan Lite de Cartera Master Pro" href="#contacto">Probar Lite</a></div><div class="p pro" data-plan="Pro"><h3>Pro</h3><div class="price">$ 72.000 <small>al mes</small></div><p class="promo"><b>20&nbsp;% menos</b> los primeros 3 meses.<br>Luego $&nbsp;90.000 al mes.</p><p class="who">6 cobradores incluidos. Cada cobrador adicional, $&nbsp;13.000 al mes.</p><a class="btn wa" data-msg="Hola, quiero probar el plan Pro de Cartera Master Pro" href="#contacto">Probar Pro</a></div></div><p class="note">Primero unos días gratis para probar. En Lite y Pro, los primeros 3 pagos mensuales llevan 20 % de descuento. Pagando el año pagas 10 meses y usas 12. Precios en pesos colombianos. ¿Tienes más de 6 cobradores? Sigues en el plan Pro y pagas solo los que agregas.</p></section>
 <section id="preguntas" style="padding-top:20px"><h2>Preguntas</h2><div class="faq"><div><b>¿Qué pasa con mis datos si dejo de pagar?</b><span>Siguen guardados y puedes descargarlos cuando quieras.</span></div><div><b>¿Tengo que instalar algo?</b><span>No. Se abre desde el navegador y se agrega a la pantalla de inicio.</span></div><div><b>¿Funciona sin internet?</b><span>Los pagos se guardan en el celular y se envían al volver la señal.</span></div></div></section>
 <div class="final"><h2>Pruébala 15 días gratis</h2><p>Creamos tu empresa hoy mismo y te enseñamos a usarla.</p><a class="btn y wa" data-msg="Hola, quiero probar Cartera Master Pro 15 días gratis" href="#contacto">Escribir por WhatsApp</a></div>
 <footer><span>Cartera Master Pro · © 2026</span><a href="tel:+573124013600">Llamadas y WhatsApp: 312 401 3600</a><a href="privacidad.html">Privacidad</a><a href="https://app.carteramasterpro.com">Entrar</a></footer></div><a class="ayuda wa" data-msg="Hola, necesito ayuda con Cartera Master Pro" href="#contacto"><b>?</b>Ayuda</a><script>
@@ -169,4 +338,77 @@ var WHATSAPP = "573124013600";
 document.querySelectorAll("a.wa").forEach(function (a) {
   if (WHATSAPP) a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.msg || "Hola");
 });
+
+// Los números del cierre de caja suben una sola vez al abrir la página
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+document.querySelectorAll(".cierre b[data-n]").forEach(function(b){var n=+b.dataset.n,pre=b.classList.contains("menos")?"− $ ":"$ ",t0=null;
+function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);k=1-Math.pow(1-k,3);b.textContent=pre+Math.round(n*k).toLocaleString("es-CO");if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})})();
+
+(function(){
+var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Barra de arriba fija con fondo al bajar
+var h=document.querySelector("header");function hb(){h.classList.toggle("fijo",scrollY>20)}addEventListener("scroll",hb,{passive:true});hb();
+// Las secciones aparecen al bajar
+var grupos=[".gi",".rp",".st",".band",".p",".faq div",".final","section>h2","section>.sub",".note"];
+document.querySelectorAll(grupos.join(",")).forEach(function(el){el.classList.add("rv");var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(Math.min(i,6)*70)+"ms"});
+if("IntersectionObserver" in window&&!quieto){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+// Mensajes que cambian en el cuadrito de la portada
+var cm=document.querySelector(".cm"),msgs=["Pago registrado","Cliente al día","Ruta completa","Caja cuadrada"],k=0;
+if(cm&&!quieto)setInterval(function(){cm.classList.add("sale");setTimeout(function(){k=(k+1)%msgs.length;cm.textContent=msgs[k];cm.classList.remove("sale")},260)},2600);
+// El celular de la portada se inclina siguiendo el mouse (solo computador)
+var hv=document.querySelector(".hv");
+if(hv&&!quieto&&matchMedia("(hover:hover)").matches){var ph=hv.querySelector(".phone");var w=document.createElement("div");w.className="inclina";ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
+document.querySelector(".hero").addEventListener("mousemove",function(e){var r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform="perspective(900px) rotateY("+(x*12)+"deg) rotateX("+(-y*10)+"deg)"});
+document.querySelector(".hero").addEventListener("mouseleave",function(){w.style.transform=""})}
+// Preguntas: se abren y cierran al tocarlas
+document.querySelectorAll(".faq div").forEach(function(d,i){d.setAttribute("role","button");d.tabIndex=0;if(i==0)d.classList.add("ab");function t(){d.classList.toggle("ab")}d.addEventListener("click",t);d.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();t()}})});
+// Puntitos debajo de las pantallas en celular
+var g=document.querySelector(".gal");if(g){var pu=document.createElement("div");pu.className="gal-puntos";g.querySelectorAll(".gi").forEach(function(_,i){var b=document.createElement("i");if(!i)b.className="on";pu.appendChild(b)});g.after(pu);
+g.addEventListener("scroll",function(){var i=Math.round(g.scrollLeft/(g.scrollWidth-g.clientWidth)*(pu.children.length-1));[].forEach.call(pu.children,function(b,j){b.classList.toggle("on",j==i)})},{passive:true})}
+})();
+
+(function(){
+function fmt(n){return "$ "+Math.round(n).toLocaleString("es-CO")}
+function sube(el,a,b,pre){var t0=null;pre=pre||"";if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=pre+fmt(b);return}
+ function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);k=1-Math.pow(1-k,3);el.textContent=pre+fmt(a+(b-a)*k);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+// --- Un día: la pantalla cambia según el paso que se está leyendo
+var pasos=document.querySelectorAll(".dpaso"),scrs=document.querySelectorAll("#dia .scr"),lin=document.querySelectorAll(".dlinea i");
+function act(i){pasos.forEach(function(p,j){p.classList.toggle("on",j==i)});scrs.forEach(function(x,j){x.classList.toggle("on",j==i)});lin.forEach(function(x,j){x.classList.toggle("on",j==i)})}
+if(pasos.length){act(0);addEventListener("scroll",function(){var m=innerHeight*(innerWidth<761?.72:.5),k=0,best=1e9;pasos.forEach(function(p,j){var c=p.querySelector(".dcard").getBoundingClientRect(),d=Math.abs(c.top+c.height/2-m);if(d<best){best=d;k=j}});act(k)},{passive:true})}
+// --- Demo para tocar
+var demo=document.querySelector(".demo");if(demo){
+ var hoja=demo.querySelector(".hoja"),vals=hoja.querySelector(".vals"),actual=null,valor=0,medio="Efectivo",totalHoy=0,cobrado=0,ef=0,nq=0,visitas=0,
+ cob=demo.querySelector(".cob"),bar=demo.querySelector(".bar i"),vis=demo.querySelector(".vis"),toast=demo.querySelector(".toast"),
+ dE=demo.querySelector(".de"),dN=demo.querySelector(".dn"),dT=demo.querySelector(".dt"),est=demo.querySelector(".est");
+ var cls=demo.querySelectorAll(".cl");cls.forEach(function(c){c.dataset.s0=c.dataset.saldo;c.dataset.c0=c.dataset.c;totalHoy+= +c.dataset.cuota});
+ function abrir(c){actual=c;medio="Efectivo";hoja.querySelectorAll(".med button").forEach(function(x){x.classList.toggle("on",x.dataset.m=="Efectivo")});var cu=+c.dataset.cuota;hoja.querySelector(".hn").textContent="Pago de "+c.querySelector(".clt b").textContent.split(" ·")[0];
+  vals.innerHTML="";[cu,cu*2].forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent=fmt(v);if(!i)b.className="on";b.onclick=function(){vals.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");valor=v};vals.appendChild(b)});valor=cu;
+  hoja.classList.add("ab");hoja.setAttribute("aria-hidden","false");setTimeout(function(){hoja.querySelector(".guardar").focus({preventScroll:true})},50)}
+ function cerrar(){hoja.classList.remove("ab");hoja.setAttribute("aria-hidden","true")}
+ hoja.querySelectorAll(".med button").forEach(function(b){b.onclick=function(){hoja.querySelectorAll(".med button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");medio=b.dataset.m}});
+ hoja.querySelector(".cancelar").onclick=cerrar;hoja.addEventListener("click",function(e){if(e.target===hoja)cerrar()});
+ hoja.querySelector(".guardar").onclick=function(){var c=actual,cu=+c.dataset.cuota,s0=+c.dataset.saldo,s1=Math.max(0,s0-valor),n=Math.round(valor/cu);
+  c.dataset.saldo=s1;sube(c.querySelector(".sal"),s0,s1);c.dataset.c=+c.dataset.c+n;c.querySelector(".cc").textContent=c.dataset.c;
+  c.classList.add("pago","anim");c.querySelector(".mora").textContent=n>1?"Pagó "+n+" cuotas":"Pagó hoy";var r=c.querySelector(".reg");r.disabled=true;r.textContent="✓ "+fmt(valor)+" en "+medio;
+  var a=cobrado;cobrado+=valor;sube(cob,a,cobrado);bar.style.width=Math.min(100,cobrado/totalHoy*100)+"%";visitas++;vis.textContent="Visitas "+visitas+"/3";
+  if(medio=="Nequi"){sube(dN,nq,nq+valor);nq+=valor}else{sube(dE,ef,ef+valor);ef+=valor}sube(dT,a,cobrado);
+  est.textContent=visitas==3?"✓ Ruta completa":"Cobrando";est.classList.toggle("si",visitas==3);
+  cerrar();toast.classList.add("ver");setTimeout(function(){toast.classList.remove("ver")},1600);setTimeout(function(){c.classList.remove("anim")},900)};
+ cls.forEach(function(c){c.querySelector(".reg").onclick=function(){abrir(c)}});
+ demo.querySelector(".reini").onclick=function(){cobrado=ef=nq=visitas=0;cob.textContent=dE.textContent=dN.textContent=dT.textContent="$ 0";bar.style.width="0";vis.textContent="Visitas 0/3";est.textContent="En ruta";est.classList.remove("si");
+  cls.forEach(function(c,i){c.dataset.saldo=c.dataset.s0;c.dataset.c=c.dataset.c0;c.querySelector(".sal").textContent=fmt(+c.dataset.s0);c.querySelector(".cc").textContent=c.dataset.c0;c.classList.remove("pago");c.querySelector(".mora").textContent=["1 día de mora","8 días de mora","14 días de mora"][i];var r=c.querySelector(".reg");r.disabled=false;r.textContent="Registrar pago"})};
+ addEventListener("keydown",function(e){if(e.key=="Escape")cerrar()});
+}
+// --- Calculadora de plan (mismos precios de la app)
+var rg=document.getElementById("ncob");if(rg){var nn=document.querySelector(".nn"),cn=document.querySelector(".cnom"),cp=document.querySelector(".cprecio"),cd=document.querySelector(".cdet"),pl=document.querySelector(".pl"),prev="";
+ function calc(){var n=+rg.value,plan,precio,det;nn.textContent=n;
+  if(n==1){plan="Independiente";precio=35000;det="Precio fijo todos los meses."}
+  else if(n==2){plan="Lite";precio=40000;det="Los primeros 3 meses. Luego "+fmt(50000)+" al mes."}
+  else if(n<=6){plan="Pro";precio=72000;det="Los primeros 3 meses. Luego "+fmt(90000)+" al mes. Incluye hasta 6 cobradores."}
+  else{var x=n-6;plan="Pro + "+x+(x>1?" cobradores adicionales":" cobrador adicional");precio=90000+13000*x;det=fmt(90000)+" del plan Pro + "+fmt(13000)+" por cada cobrador adicional. Los primeros 3 meses el plan Pro baja a "+fmt(72000)+"."}
+  cn.textContent=plan;cp.innerHTML=fmt(precio)+" <small>al mes</small>";cd.textContent=det;
+  var base=plan.split(" ")[0];if(base!=prev){[cn,cp].forEach(function(e){e.classList.remove("cambia");void e.offsetWidth;e.classList.add("cambia")});prev=base}
+  pl.classList.add("elige");pl.querySelectorAll(".p").forEach(function(p){p.classList.toggle("elegido",p.dataset.plan==base)})}
+ rg.addEventListener("input",calc);document.querySelector(".mm").onclick=function(){rg.value=Math.max(1,+rg.value-1);calc()};document.querySelector(".pp").onclick=function(){rg.value=Math.min(15,+rg.value+1);calc()};calc()}
+})();
 </script></body></html>
